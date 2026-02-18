@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Portfolio of Abhay Donde - Software Engineer & Hardware Specialist specializing in Android, IoT, and AI Solutions.">
+    <title>Abhay Donde | Engineer & Innovator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #38bdf8;
+            /* Sky blue */
+            --primary-glow: rgba(56, 189, 248, 0.4);
+            --secondary: #818cf8;
+            /* Indigo */
+            --bg-dark: #0f172a;
+            /* Slate 900 */
+            --bg-card: rgba(30, 41, 59, 0.6);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        /* --- Global Reset & Typography --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Complex, subtle background gradient */
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08) 0%, transparent 25%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Utility: Scroll Animation Classes --- */
+        .hidden-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .show-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.2rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            width: fit-content;
+        }
+
+        .badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #0f172a;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 6rem 10%;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Grids --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 16px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card.highlight {
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(56, 189, 248, 0.05));
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .card .meta {
+            color: var(--secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+        }
+
+        .card:hover .tag {
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #fff;
+        }
+
+        /* --- Timeline --- */
+        .timeline {
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            margin-left: 0.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 0.3rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* --- List Cards (Certifications) --- */
+        .list-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: 0.3s;
+        }
+
+        .list-card:hover {
+            border-color: var(--secondary);
+            background: rgba(129, 140, 248, 0.05);
+        }
+
+        .icon-box {
+            min-width: 40px;
+            height: 40px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #020617;
+            padding: 4rem 10% 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .footer-link {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: #0f172a;
+                flex-direction: column;
+                justify-content: center;
+                border-left: 1px solid var(--border);
+                transition: 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" class="logo">Abhay<span>Donde</span></a>
+
+        <div class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#about" onclick="closeMenu()">About</a>
+            <a href="#projects" onclick="closeMenu()">Projects</a>
+            <a href="#skills" onclick="closeMenu()">Skills</a>
+            <a href="#publications" onclick="closeMenu()">Publications</a>
+            <a href="#contact" onclick="closeMenu()">Contact</a>
+            <a href="./Abhay_Donde_Resume.pdf" download class="btn btn-primary"
+                style="padding: 0.5rem 1.2rem; font-size: 0.85rem; margin-top: 0;">
+                <i class="fas fa-download"></i> Resume
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero hidden-section">
+        <div class="badge">Open to Opportunities</div>
+        <h1>Software Engineer & <br> Hardware Specialist</h1>
+        <p>Expertise in Android Development, IoT Integration, and AI Solutions. Bridging the gap between complex
+            hardware and intuitive software experiences.</p>
+        <div class="cta-group">
+            <a href="#projects" class="btn btn-primary">View Portfolio <i class="fas fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </section>
+
+    <section id="skills" class="hidden-section">
+        <div class="section-header">
+            <span class="section-subtitle">Core Competencies</span>
+            <h2 class="section-title">Technical Expertise</h2>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <div class="icon-box"
+                    style="margin-bottom: 1rem; background: transparent; justify-content: start; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fab fa-android"></i></div>
+                <h3>Development</h3>
+                <p>Android (Java/Kotlin), Web Dev, Python, C/C++</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"
+                    style="margin-bottom: 1rem; background: transparent; justify-content: start; color: var(--secondary); font-size: 1.5rem;">
+                    <i class="fas fa-microchip"></i></div>
+                <h3>Hardware/IoT</h3>
+                <p>Raspberry Pi, Sensors, Capacitor/Rectifiers, Circuit Design</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"
+                    style="margin-bottom: 1rem; background: transparent; justify-content: start; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fas fa-cloud"></i></div>
+                <h3>Cloud/Infra</h3>
+                <p>Google Cloud, AWS, Linux Administration, Networking</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"
+                    style="margin-bottom: 1rem; background: transparent; justify-content: start; color: var(--secondary); font-size: 1.5rem;">
+                    <i class="fas fa-pen-nib"></i></div>
+                <h3>Creative</h3>
+                <p>UI/UX Design, Filmmaking, Startup Strategy</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="hidden-section">
+        <div class="grid-3">
+            <div style="grid-column: span 1.5;">
+                <div class="section-header">
+                    <span class="section-subtitle">Career Path</span>
+                    <h2 class="section-title">Experience</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="meta">2024 - Present</span>
+                        <h3>Founder & Creative Director</h3>
+                        <p style="margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">CineAbstra</p>
+                        <p>Leading creative strategy and platform design for a filmmaking education startup. Secured
+                            angel investment and leading product roadmap.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="meta">2024 (Internship)</span>
+                        <h3>Android Developer</h3>
+                        <p style="margin-bottom: 0.5rem; color: var(--primary); font-weight: 600;">Sumago Infotech Pvt.
+                            Ltd.</p>
+                        <p>Developed "AEK Tunes" music player using MVVM architecture. Optimized app performance by 30%
+                            and collaborated in Agile environments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-header">
+                    <span class="section-subtitle">Academic Background</span>
+                    <h2 class="section-title">Education</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="meta">2025 - 2028 (Expected)</span>
+                        <h3>B.E. Computer Engineering</h3>
+                        <p>Pravara College of Engineering, Nashik</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="meta">2021 - 2025</span>
+                        <h3>Diploma in Computer Tech</h3>
+                        <p>K.K. Wagh Engineering College</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="hidden-section">
+        <div class="section-header">
+            <span class="section-subtitle">Selected Work</span>
+            <h2 class="section-title">Featured Projects</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card highlight">
+                <h3>AI-Integrated NAS System</h3>
+                <span class="meta">Hardware & Security</span>
+                <p>A secure Network Attached Storage system with RAID duplication, AI automation, and encrypted storage.
+                    Won "Best Emerging Tech Innovator" award.</p>
+                <div class="tags">
+                    <span class="tag">Raspberry Pi</span>
+                    <span class="tag">Linux</span>
+                    <span class="tag">OpenMediaVault</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>AEK Tunes App</h3>
+                <span class="meta">Mobile Development</span>
+                <p>Feature-rich music player built with MVVM architecture. Focused on playlist creation algorithms and
+                    seamless UI animations.</p>
+                <div class="tags">
+                    <span class="tag">Android</span>
+                    <span class="tag">Java/Kotlin</span>
+                    <span class="tag">MVVM</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Iron Man Gesture Control</h3>
+                <span class="meta">Computer Vision</span>
+                <p>Designed a gesture-controlled system using Python and OpenCV to perform real-time OS actions via hand
+                    tracking.</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">OpenCV</span>
+                    <span class="tag">AI/ML</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="publications" style="background: rgba(0,0,0,0.2);" class="hidden-section">
+        <div class="grid-3">
+            <div style="grid-column: span 1;">
+                <h3 class="section-title" style="font-size: 1.8rem;">Certifications</h3>
+                <div class="list-card">
+                    <div class="icon-box"><i class="fab fa-google"></i></div>
+                    <div>
+                        <h4>Google Cloud Computing</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin:0;">Professional Cert</p>
+                    </div>
+                </div>
+                <div class="list-card">
+                    <div class="icon-box"><i class="fab fa-aws"></i></div>
+                    <div>
+                        <h4>AWS Fundamentals</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin:0;">Cloud Services</p>
+                    </div>
+                </div>
+                <div class="list-card">
+                    <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4>Ethical Hacking</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin:0;">Security Fundamentals</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="grid-column: span 2;">
+                <h3 class="section-title" style="font-size: 1.8rem;">Publications & Awards</h3>
+                <div class="grid-4">
+                    <div class="card highlight">
+                        <i class="fas fa-scroll"
+                            style="color: var(--primary); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3>IEEE Research Paper</h3>
+                        <span class="meta">Publication</span>
+                        <p style="margin-bottom: 0;">Research on Network Attached Storage (NAS) systems architecture and
+                            security protocols.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-book"
+                            style="color: var(--secondary); font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3>Varasdar Story Book</h3>
+                        <span class="meta">Published on Kindle</span>
+                        <p style="margin-bottom: 0;">Creative writing project published on Amazon Kindle platform.</p>
+                    </div>
+                    <div class="card highlight">
+                        <i class="fas fa-trophy" style="color: gold; font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
+                        <h3>Tech Innovator Award</h3>
+                        <span class="meta">Best Emerging Tech</span>
+                        <p style="margin-bottom: 0;">Awarded for the AI-Integrated NAS System project.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4 style="font-size: 1.4rem;">Abhay<span style="color:var(--primary);">Donde</span></h4>
+                <p style="color: var(--text-muted); max-width: 300px;">
+                    A dedicated engineer with a passion for building secure, scalable, and intelligent systems.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <a href="mailto:abhaydonde2007@gmail.com" class="footer-link"><i class="fas fa-envelope"></i>
+                    abhaydonde2007@gmail.com</a>
+                <span class="footer-link"><i class="fas fa-map-marker-alt"></i> Nashik, Maharashtra</span>
+                <span class="footer-link"><i class="fas fa-phone"></i> +91 9604304569</span>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="https://github.com/Glaxtech" target="_blank" class="footer-link"><i class="fab fa-github"></i>
+                    GitHub: Glaxtech</a>
+                <a href="#" class="footer-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <div class="footer-col">
+                <h4>Languages</h4>
+                <span class="footer-link">English (Communicative)</span>
+                <span class="footer-link">Marathi (Native)</span>
+                <span class="footer-link">Hindi (Intermediate)</span>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Abhay Donde. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const icon = menuBtn.querySelector('i');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        function closeMenu() {
+            navLinks.classList.remove('active');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show-section');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const hiddenSections = document.querySelectorAll('.hidden-section');
+        hiddenSections.forEach((el) => observer.observe(el));
+    </script>
+</body>
+
+</html>
